@@ -33,7 +33,6 @@ export const AppLayout: React.FC = () => {
   const { initAnalytics } = useAnalyticsStore();
 
   useEffect(() => {
-    // Initialize all stores
     initUI();
     initTheme();
     initProfile();
@@ -44,7 +43,6 @@ export const AppLayout: React.FC = () => {
     initAnalytics();
     useDashboardConfigStore.getState().initDashboardConfig();
 
-    // Listen to online/offline changes
     const handleOnline = () => useUIStore.getState().setIsOnline(true);
     const handleOffline = () => useUIStore.getState().setIsOnline(false);
     window.addEventListener('online', handleOnline);
@@ -78,21 +76,15 @@ export const AppLayout: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-screen bg-background text-text-primary flex overflow-x-hidden font-sans">
-      {/* Background Graphic Layer */}
+    <div className="relative min-h-[100dvh] bg-background text-text-primary flex overflow-x-hidden font-sans">
       <BackgroundLayer />
-
-      {/* Global Universal Command Palette */}
       <CommandPalette />
-
-      {/* Collapsible Sidebar */}
       <Sidebar />
 
-      {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 z-10 overflow-y-auto min-h-screen">
+      <div className="flex-1 flex flex-col min-w-0 w-full z-10 overflow-y-auto min-h-[100dvh]">
         <TopNav />
 
-        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-4 max-w-7xl w-full mx-auto">
+        <main className="flex-1 px-3 sm:px-4 md:px-6 lg:px-8 py-3 sm:py-4 pb-[max(1rem,env(safe-area-inset-bottom))] max-w-7xl w-full mx-auto">
           {renderActiveView()}
         </main>
       </div>

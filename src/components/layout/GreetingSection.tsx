@@ -27,16 +27,16 @@ export const GreetingSection: React.FC = () => {
   const firstName = profile.displayName.split(' ')[0] || 'Zunaid';
 
   return (
-    <div className="flex flex-col select-none">
-      <h1 className="font-heading font-bold text-2xl lg:text-3xl text-text-primary tracking-tight">
+    <div className="flex flex-col select-none min-w-0">
+      <h1 className="font-heading font-bold text-lg sm:text-xl md:text-2xl lg:text-3xl text-text-primary tracking-tight truncate">
         {greeting},{' '}
         <span className="text-primary hover:text-primary-light transition-colors">
           {firstName}!
         </span>
       </h1>
-      <div className="flex items-center gap-2 mt-1">
-        <span className="w-1 h-3.5 bg-primary rounded-full inline-block" />
-        <p className="text-xs lg:text-sm text-text-secondary font-medium">
+      <div className="flex items-center gap-2 mt-0.5 sm:mt-1">
+        <span className="w-1 h-3 sm:h-3.5 bg-primary rounded-full inline-block shrink-0" />
+        <p className="text-[11px] sm:text-xs lg:text-sm text-text-secondary font-medium truncate">
           Build smarter. Deliver better.
         </p>
       </div>

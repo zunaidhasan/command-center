@@ -40,7 +40,7 @@ export const Modal: React.FC<ModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 md:p-6 overflow-y-auto">
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity"
@@ -50,7 +50,7 @@ export const Modal: React.FC<ModalProps> = ({
       {/* Dialog box */}
       <div
         className={cn(
-          'relative w-full bg-surface border border-border rounded-card shadow-elevated z-10 overflow-hidden transform transition-all',
+          'relative w-full bg-surface border border-border rounded-t-2xl sm:rounded-card shadow-elevated z-10 overflow-hidden transform transition-all max-h-[92dvh] sm:max-h-[90vh] flex flex-col',
           {
             'max-w-sm': maxWidth === 'sm',
             'max-w-md': maxWidth === 'md',
@@ -63,7 +63,7 @@ export const Modal: React.FC<ModalProps> = ({
         )}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-border">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-border shrink-0">
           <div>
             {typeof title === 'string' ? (
               <h3 className="font-heading font-semibold text-lg text-text-primary tracking-tight">
@@ -85,7 +85,7 @@ export const Modal: React.FC<ModalProps> = ({
         </div>
 
         {/* Body */}
-        <div className="px-6 py-5 max-h-[80vh] overflow-y-auto">{children}</div>
+        <div className="px-4 sm:px-6 py-4 sm:py-5 overflow-y-auto flex-1 min-h-0">{children}</div>
       </div>
     </div>
   );
