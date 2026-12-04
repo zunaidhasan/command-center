@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sun, Moon, Maximize, Minimize } from 'lucide-react';
+import { Sun, Moon, Maximize, Minimize, Menu } from 'lucide-react';
 import { GreetingSection } from '@/components/layout/GreetingSection';
 import { UniversalSearch } from '@/components/search/UniversalSearch';
 import { ProfileDropdown } from '@/components/profile/ProfileDropdown';
@@ -14,7 +14,7 @@ import { useProductivityStore } from '@/store/useProductivityStore';
 
 export const TopNav: React.FC = () => {
   const { theme, setPreset } = useThemeStore();
-  const { setActiveView } = useUIStore();
+  const { setActiveView, toggleMobileNav } = useUIStore();
   const { addTask } = useProductivityStore();
 
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -55,64 +55,68 @@ export const TopNav: React.FC = () => {
 
   return (
     <>
-      <header className="w-full pt-4 pb-2 px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 select-none z-20">
-        {/* Left: Personalized Greeting */}
-        <div className="shrink-0">
-          <GreetingSection />
+      <header className="w-full sticky top-0 z-20 bg-background/80 backdrop-blur-md border-b border-border/40 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2 px-3 sm:px-4 md:px-6 flex flex-col gap-3 select-none">
+        <div className="flex items-center justify-between gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 min-w-0 flex-1">
+            <button
+              onClick={toggleMobileNav}
+              className="md:hidden shrink-0 p-2 -ml-1 rounded-sm-card text-text-muted hover:text-text-primary hover:bg-surface-secondary transition-colors"
+              title="Open menu"
+              aria-label="Open navigation menu"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+
+            <div className="min-w-0 flex-1">
+              <GreetingSection />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+            <QuickAddMenu
+              onAddBookmark={() => setBookmarkModalOpen(true)}
+              onAddTask={handleQuickAddTask}
+              onAddNote={() => setActiveView('productivity')}
+              onAddProject={() => setActiveView('projects')}
+              onAddWorkspace={() => setWorkspaceModalOpen(true)}
+              onAddWidget={() => setWidgetLibraryOpen(true)}
+            />
+
+            <button
+              onClick={toggleThemeMode}
+              title={`Switch to ${theme.preset === 'light' ? 'Dark' : 'Light'} Mode`}
+              className="p-2 rounded-sm-card text-text-muted hover:text-text-primary hover:bg-surface-secondary transition-colors"
+            >
+              {theme.preset === 'light' ? (
+                <Moon className="w-5 h-5" />
+              ) : (
+                <Sun className="w-5 h-5 text-amber-400/90" />
+              )}
+            </button>
+
+            <NotificationsDrawer />
+
+            <button
+              onClick={toggleFullscreen}
+              title={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
+              className="p-2 rounded-sm-card text-text-muted hover:text-text-primary hover:bg-surface-secondary transition-colors hidden sm:inline-flex"
+            >
+              {isFullscreen ? (
+                <Minimize className="w-5 h-5" />
+              ) : (
+                <Maximize className="w-5 h-5" />
+              )}
+            </button>
+
+            <ProfileDropdown />
+          </div>
         </div>
 
-        {/* Center: Universal Command Search */}
-        <div className="w-full md:w-auto flex-1 max-w-xl mx-auto">
+        <div className="w-full max-w-xl md:mx-auto">
           <UniversalSearch />
-        </div>
-
-        {/* Right: Quick Controls, Quick Add & Profile */}
-        <div className="flex items-center gap-2 self-end md:self-auto shrink-0">
-          {/* Universal Quick Add */}
-          <QuickAddMenu
-            onAddBookmark={() => setBookmarkModalOpen(true)}
-            onAddTask={handleQuickAddTask}
-            onAddNote={() => setActiveView('productivity')}
-            onAddProject={() => setActiveView('projects')}
-            onAddWorkspace={() => setWorkspaceModalOpen(true)}
-            onAddWidget={() => setWidgetLibraryOpen(true)}
-          />
-
-          {/* Theme Quick Toggle */}
-          <button
-            onClick={toggleThemeMode}
-            title={`Switch to ${theme.preset === 'light' ? 'Dark' : 'Light'} Mode`}
-            className="p-2 rounded-sm-card text-text-muted hover:text-text-primary hover:bg-surface-secondary transition-colors"
-          >
-            {theme.preset === 'light' ? (
-              <Moon className="w-5 h-5" />
-            ) : (
-              <Sun className="w-5 h-5 text-amber-400/90" />
-            )}
-          </button>
-
-          {/* Notifications */}
-          <NotificationsDrawer />
-
-          {/* Fullscreen Toggle */}
-          <button
-            onClick={toggleFullscreen}
-            title={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
-            className="p-2 rounded-sm-card text-text-muted hover:text-text-primary hover:bg-surface-secondary transition-colors hidden sm:inline-flex"
-          >
-            {isFullscreen ? (
-              <Minimize className="w-5 h-5" />
-            ) : (
-              <Maximize className="w-5 h-5" />
-            )}
-          </button>
-
-          {/* User Profile Dropdown */}
-          <ProfileDropdown />
         </div>
       </header>
 
-      {/* Modals triggered from Quick Add */}
       {bookmarkModalOpen && (
         <BookmarkModal
           isOpen={bookmarkModalOpen}
