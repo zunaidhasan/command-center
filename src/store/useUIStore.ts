@@ -16,6 +16,7 @@ export interface AppNotification {
 interface UIState {
   activeView: ActiveView;
   sidebarCollapsed: boolean;
+  mobileNavOpen: boolean;
   commandPaletteOpen: boolean;
   profileModalOpen: boolean;
   themeModalOpen: boolean;
@@ -31,6 +32,8 @@ interface UIState {
   setActiveView: (view: ActiveView) => void;
   toggleSidebar: () => void;
   setSidebarCollapsed: (collapsed: boolean) => void;
+  setMobileNavOpen: (open: boolean) => void;
+  toggleMobileNav: () => void;
   setCommandPaletteOpen: (open: boolean) => void;
   setProfileModalOpen: (open: boolean) => void;
   setThemeModalOpen: (open: boolean) => void;
@@ -74,6 +77,7 @@ const DEFAULT_NOTIFICATIONS: AppNotification[] = [
 export const useUIStore = create<UIState>((set) => ({
   activeView: 'home',
   sidebarCollapsed: false,
+  mobileNavOpen: false,
   commandPaletteOpen: false,
   profileModalOpen: false,
   themeModalOpen: false,
@@ -85,8 +89,8 @@ export const useUIStore = create<UIState>((set) => ({
   notifications: DEFAULT_NOTIFICATIONS,
   isOnline: navigator.onLine,
 
-  setActiveView: (view) => set({ activeView: view }),
-  
+  setActiveView: (view) => set({ activeView: view, mobileNavOpen: false }),
+
   toggleSidebar: () =>
     set((state) => {
       const next = !state.sidebarCollapsed;
@@ -99,12 +103,15 @@ export const useUIStore = create<UIState>((set) => ({
     set({ sidebarCollapsed: collapsed });
   },
 
+  setMobileNavOpen: (open) => set({ mobileNavOpen: open }),
+  toggleMobileNav: () => set((state) => ({ mobileNavOpen: !state.mobileNavOpen })),
+
   setCommandPaletteOpen: (open) => set({ commandPaletteOpen: open }),
   setProfileModalOpen: (open) => set({ profileModalOpen: open }),
   setThemeModalOpen: (open) => set({ themeModalOpen: open }),
   setThemePickerPopoverOpen: (open) => set({ themePickerPopoverOpen: open }),
   setNotificationsDrawerOpen: (open) => set({ notificationsDrawerOpen: open }),
-  
+
   setQuickToolsDrawerOpen: (open, toolId) =>
     set({ quickToolsDrawerOpen: open, selectedToolId: toolId || null }),
 
